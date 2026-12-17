@@ -1,0 +1,158 @@
+{
+  "symbol": "BTCUSD",
+  "timeframe": "5m",
+  "horizon_bars": 3,
+  "features": [
+    "ret_1_pct",
+    "ret_3_pct",
+    "ret_12_pct",
+    "range_pct",
+    "body_pct",
+    "vol_3_pct",
+    "vol_12_pct",
+    "vol_20_pct",
+    "vol_48_pct",
+    "range_mean_3_pct",
+    "range_mean_12_pct",
+    "range_mean_48_pct",
+    "past_excursion_3_pct",
+    "volume_ratio_12",
+    "volume_ratio_48",
+    "ema_gap_pct",
+    "rsi_14",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "target": "future_excursion_pct",
+  "target_description": "Largest absolute high/low excursion from close over next 3 completed candles, percent.",
+  "source": "delta_india_api",
+  "source_file": "BTCUSD_5m_delta.csv",
+  "source_sha256": "a460594001f466609dc0ee5cde5230943ec0687b49b5c5f1f3c6440addd50a2f",
+  "raw_candles": 17280,
+  "usable_rows": 17229,
+  "purged_rows": 6,
+  "splits": {
+    "train": {
+      "rows": 10334,
+      "start_utc": "2026-10-17T21:30:00+00:00",
+      "end_utc": "2026-11-22T18:35:00+00:00",
+      "label_end_utc": "2026-11-22T18:50:00+00:00"
+    },
+    "validation": {
+      "rows": 3443,
+      "start_utc": "2026-11-22T18:55:00+00:00",
+      "end_utc": "2026-12-04T17:45:00+00:00",
+      "label_end_utc": "2026-12-04T18:00:00+00:00"
+    },
+    "test": {
+      "rows": 3446,
+      "start_utc": "2026-12-04T18:05:00+00:00",
+      "end_utc": "2026-12-16T17:10:00+00:00",
+      "label_end_utc": "2026-12-16T17:25:00+00:00"
+    }
+  },
+  "fit_label_end_time": 1796407200,
+  "fit_label_end_utc": "2026-12-04T18:00:00+00:00",
+  "selected_model": "Elastic Net",
+  "selection": "Highest validation R\u00b2; refit on train+validation; test evaluated after selection.",
+  "selected_test": {
+    "r2": 0.36837086974617483,
+    "mae": 0.23023343804709154,
+    "rmse": 0.4441930955984857
+  },
+  "benchmarks": [
+    {
+      "model": "Elastic Net",
+      "validation_r2": 0.3527392906640918,
+      "validation_mae": 0.18446821037455152,
+      "validation_rmse": 0.34426727927143336,
+      "fit_seconds": 0.029,
+      "test_r2": 0.36837086974617483,
+      "test_mae": 0.23023343804709154,
+      "test_rmse": 0.4441930955984857
+    },
+    {
+      "model": "Ridge",
+      "validation_r2": 0.345858309807918,
+      "validation_mae": 0.18581840212227832,
+      "validation_rmse": 0.34609238148891397,
+      "fit_seconds": 0.015,
+      "test_r2": 0.3674199412587996,
+      "test_mae": 0.23188300751210225,
+      "test_rmse": 0.4445273400045633
+    },
+    {
+      "model": "Random Forest",
+      "validation_r2": 0.33461524181457325,
+      "validation_mae": 0.1899832217790241,
+      "validation_rmse": 0.34905394367115,
+      "fit_seconds": 5.546,
+      "test_r2": 0.3099487938113429,
+      "test_mae": 0.23258062504065016,
+      "test_rmse": 0.46428150956163733
+    },
+    {
+      "model": "Extra Trees",
+      "validation_r2": 0.31829349127246187,
+      "validation_mae": 0.18665710881434416,
+      "validation_rmse": 0.3533091176611196,
+      "fit_seconds": 1.35,
+      "test_r2": 0.3074248043422704,
+      "test_mae": 0.23210012643073433,
+      "test_rmse": 0.46512983214180437
+    },
+    {
+      "model": "Histogram Gradient Boosting",
+      "validation_r2": 0.31084048984355606,
+      "validation_mae": 0.1928940650046175,
+      "validation_rmse": 0.3552352070141925,
+      "fit_seconds": 0.613,
+      "test_r2": 0.27238493553471477,
+      "test_mae": 0.24886961448994974,
+      "test_rmse": 0.4767509522812817
+    },
+    {
+      "model": "Huber",
+      "validation_r2": 0.30806558917672244,
+      "validation_mae": 0.1786851585307624,
+      "validation_rmse": 0.3559496657991861,
+      "fit_seconds": 0.199,
+      "test_r2": 0.32850373873263317,
+      "test_mae": 0.2181719791311289,
+      "test_rmse": 0.45799688860555343
+    },
+    {
+      "model": "Gradient Boosting",
+      "validation_r2": 0.2845467292674305,
+      "validation_mae": 0.18143375284680435,
+      "validation_rmse": 0.3619484837334799,
+      "fit_seconds": 9.753,
+      "test_r2": 0.2516938172814901,
+      "test_mae": 0.22654939964023244,
+      "test_rmse": 0.4834820945642353
+    },
+    {
+      "model": "Persistence baseline",
+      "validation_r2": 0.01342280170945287,
+      "validation_mae": 0.23517763673635134,
+      "validation_rmse": 0.42503203250205346,
+      "fit_seconds": 0.001,
+      "test_r2": 0.09274616918025791,
+      "test_mae": 0.28969892558473403,
+      "test_rmse": 0.5323596532186095
+    },
+    {
+      "model": "Mean baseline",
+      "validation_r2": -0.13943295063346373,
+      "validation_mae": 0.24187225000319057,
+      "validation_rmse": 0.45677309195020993,
+      "fit_seconds": 0.003,
+      "test_r2": -0.18591342030131264,
+      "test_mae": 0.3031587893049415,
+      "test_rmse": 0.6086494305599387
+    }
+  ],
+  "sklearn_version": "1.8.0",
+  "trained_at_utc": "2026-12-16T17:32:10.590609+00:00",
+  "warning": "Advisory only. Historical metrics do not imply trading profits or future performance."
+}
