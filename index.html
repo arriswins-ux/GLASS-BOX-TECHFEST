@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0E0A0A"><title>GLASSBOX V7 | ML Risk & Nemotron</title><link rel="stylesheet" href="/static/style.css?v=7.1"></head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="app-sidebar" aria-label="Main navigation">
+ <div class="brand"><div class="brand-symbol">◇</div><div><b>GLASS<span>BOX</span></b><small>DELTA MARKET LAB / V7</small></div></div>
+ <div class="sidebar-label">WORKSPACE</div>
+ <nav id="nav">
+  <button class="nav-btn active" data-page="overview"><span class="nav-icon">▦</span> Overview</button>
+  <button class="nav-btn" data-page="builder"><span class="nav-icon">◇</span> Create Strategy</button>
+  <button class="nav-btn" data-page="saved"><span class="nav-icon">▤</span> Saved Strategies <span id="nav-count" class="nav-count">0</span></button>
+  <button class="nav-btn" data-page="global"><span class="nav-icon">⬡</span> Global Risk</button>
+  <button class="nav-btn" data-page="backtest"><span class="nav-icon">◴</span> Backtesting</button>
+  <button class="nav-btn" data-page="paper"><span class="nav-icon">◉</span> Paper Trading</button>
+  <button class="nav-btn" data-page="auto"><span class="nav-icon">⇄</span> Automated Delta Demo</button>
+  <button class="nav-btn" data-page="journal"><span class="nav-icon">▥</span> Trade Journal</button>
+ </nav>
+ <div class="sidebar-label sidebar-label-second">INTELLIGENCE</div>
+ <nav><button class="nav-btn" data-page="ai"><span class="nav-icon">◈</span> AI & Model Lab</button></nav>
+ <div class="sidebar-label sidebar-label-second">INTEGRATIONS</div>
+ <nav><button class="nav-btn" data-page="demo"><span class="nav-icon">⌘</span> Delta Exchange Connection <span id="api-dot" class="side-dot"></span></button></nav>
+ <div class="side-foot"><div class="live-identifier"><span class="pulse-dot"></span> LIVE DELTA MARKET DATA</div><div class="footline">Paper orders are simulated locally.<br>Demo automation requires session approval.</div><div class="side-tag">HACKATHON PROTOTYPE</div></div>
+</aside>
+<div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+<main class="workspace">
+ <header class="topbar"><div class="topbar-left"><button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-label="Close sidebar" aria-controls="app-sidebar" aria-expanded="true" title="Hide or show sidebar">☰ <span>HIDE SIDEBAR</span></button><div class="breadcrumb">GLASSBOX <span> / </span> <strong id="breadcrumb-page">Overview</strong><span class="version-pill">V7.1 ML + NEMOTRON</span></div></div><div class="top-status"><span class="tag amber" id="connection-badge">● DATA CHECKING</span><span id="x-top-mode" class="tag green">REAL FUNDS LOCKED</span></div><div class="terminal-strip"><div class="terminal-title"><strong>Glass-Box Bot</strong><span>Execution-time risk governance</span></div><div class="terminal-session"><span class="terminal-label" id="terminal-session-label">ACTIVE PAPER SESSION</span><strong id="terminal-session">None</strong></div><div class="terminal-instrument"><span class="terminal-label">INSTRUMENT / TIMEFRAME</span><strong id="terminal-instrument">—</strong></div><span id="terminal-mode" class="tag muted-tag">NO ACTIVE SESSION</span></div></header>
+ <div id="flash" class="toast hidden" role="alert"></div>
+ <div class="workspace-content">
+  <section class="page visible" id="page-overview">
+   <div class="heading"><div class="kicker">RISK-INTELLIGENT TRADING WORKSPACE</div><h1>Your trading control center<span class="heading-dot">.</span></h1><p>Configure your own strategies and risk limits. Backtest against Delta candles, then trade with virtual capital and live quotes.</p></div>
+   <div class="metric-row"><div class="metric"><span>BTCUSD MARK / LIVE DATA</span><strong id="ov-price">—</strong><small id="ov-source">Connecting to public API…</small></div><div class="metric"><span>YOUR SAVED STRATEGIES</span><strong id="ov-count">0</strong><small>No sample strategies or risk values</small></div><div class="metric"><span>ACTIVE PAPER SESSION</span><strong id="ov-active">None</strong><small>Maximum one at a time</small></div><div class="metric"><span>DELTA ACCOUNT</span><strong id="ov-demo">Not connected</strong><small>Your own account credentials</small></div></div>
+   <div class="hero"><div><span class="eyebrow">BUILD  →  VERIFY  →  DEPLOY</span><h2>Every strategy, <em>your rules.</em></h2><p>There are no pre-created strategies or fixed risk inputs. You choose the market, indicators, leverage and maximum loss.</p><div class="button-group"><button class="btn primary" data-go="builder">Create your first strategy ↗</button><button class="btn subtle" data-go="demo">Connect Delta API</button></div></div><div class="hero-ornament"><div class="ring ring-a"></div><div class="ring ring-b"></div><div class="ring-core">◇</div><span class="ring-label top">SIGNAL</span><span class="ring-label bottom">RISK GATE</span></div></div>
+   <div class="two-cols"><article class="panel"><div class="panel-top"><h3>Start here</h3><span class="text-pill">4 STEPS</span></div><div class="timeline"><div><b>01</b><section><strong>Create strategy</strong><p>Select futures or options, contract, algorithm and enter every parameter.</p></section></div><div><b>02</b><section><strong>Save & backtest</strong><p>Each strategy is stored separately with its own risk contract.</p></section></div><div><b>03</b><section><strong>Choose paper trading</strong><p>Provide your virtual principal, initial lots and start the bot.</p></section></div><div><b>04</b><section><strong>Manage live risk</strong><p>View decisions, edit limits for future entries, and exit positions manually.</p></section></div></div></article>
+   <article class="panel"><div class="panel-top"><h3>Trading modes</h3><span class="text-pill">CLEAR SEPARATION</span></div><div class="mode-line"><span class="mode-logo">◉</span><div><b>Internal paper trading</b><p>Live Delta India prices, user-set virtual principal, virtual fills.</p></div><span class="tag green">ENABLED</span></div><div class="mode-line"><span class="mode-logo">⌘</span><div><b>Delta Demo trading</b><p>Confirm individual testnet orders or authorize an automated Demo session.</p></div><span class="tag green">AVAILABLE</span></div><div class="mode-line"><span class="mode-logo">🔒</span><div><b>Real-money trading</b><p>Private owner opt-in only; every order needs a fresh risk preview and explicit confirmation.</p></div><span id="x-overview-live" class="tag muted-tag">LOCKED</span></div></article></div>
+  </section>
+
+  <section class="page" id="page-builder">
+   <div class="heading"><div class="kicker">STRATEGY LAB / STEP 01</div><h1 id="builder-heading">Create a strategy<span class="heading-dot">.</span></h1><p>All indicator and risk inputs start <b>blank</b>. Choose your own values; the sample text is only a unit/format hint.</p></div>
+   <div class="notice"><span>ⓘ</span> Futures and options use separate contract specifications. Options are <b>long-premium only</b> for this prototype; strategy signals use the selected option contract's price.</div>
+   <div class="two-cols builder-grid"><form id="strategy-form" class="panel form-panel" autocomplete="off"><div class="panel-top"><h3>01 / Market & algorithm</h3><span class="text-pill">REQUIRED INPUTS</span></div>
+    <div class="fields"><label class="field full">Strategy name <input id="s-name" type="text" maxlength="65" placeholder="Enter your strategy name" required></label>
+    <label class="field">Market <select id="s-kind" required><option value="" selected disabled>Select futures or options</option><option value="futures">Futures</option><option value="options">Options (buy premium only)</option></select></label>
+    <label class="field">Underlying <select id="s-underlying" required><option value="" selected disabled>Select cryptocurrency</option><option value="BTC">BTC</option><option value="ETH">ETH</option><option value="SOL">SOL</option><option value="XRP">XRP</option><option value="BNB">BNB</option><option value="OTHER">Other symbol…</option></select></label>
+    <label class="field full hidden" id="other-wrap">Underlying symbol <input id="s-other" type="text" placeholder="e.g. ADA" maxlength="12"></label>
+    <label class="field full">Delta instrument <select id="s-symbol" required><option value="">First select market and cryptocurrency</option></select><small id="contract-note">Listed contracts come from the actual Delta API.</small></label>
+    <label class="field">Strategy logic <select id="s-code" required><option value="" selected disabled>Select a strategy type</option></select></label>
+    <label class="field">Candle timeframe <select id="s-tf" required><option value="" selected disabled>Select timeframe</option><option>1m</option><option>3m</option><option>5m</option><option>15m</option><option>30m</option><option>1h</option><option>2h</option><option>4h</option><option>1d</option></select></label></div>
+    <div class="divider"></div><div class="panel-top"><h3>02 / Indicator inputs</h3><span class="text-pill">NO DEFAULT VALUES</span></div><div id="param-fields" class="fields"><div class="empty full">Select strategy logic to display its adjustable inputs.</div></div>
+   </form><div class="panel form-panel"><div class="panel-top"><h3>03 / BUY, SELL & EXIT conditions</h3><span class="text-pill">YOUR RULES · NO PRESETS</span></div>
+    <p class="soft-caption" style="margin-bottom:15px">Choose indicator, comparison, and threshold. Each group requires ALL its conditions to match (AND). Signal triggers on completed candles only. Nothing is preselected.</p>
+    <div id="rules-area"></div><div class="rule-status" id="rule-summary">Select an indicator type to create your conditions.</div>
+    <div class="notice slim"><span>ⓘ</span><span>This is a <b>structured, plain-English condition builder</b>, not NLP or free-text code execution. For example: “MACD line crosses above MACD signal AND RSI is above 50”. Enter the actual values yourself.</span></div>
+   </div><div class="panel form-panel"><div class="panel-top"><h3>04 / This strategy's risk limits</h3><span class="text-pill">INDEPENDENT</span></div>
+    <div class="fields" id="risk-fields"></div><div class="notice slim"><span>ⓘ</span> <span><b>USD values are dollar P&amp;L limits, not dollar changes in BTC price.</b> Gross stop and target amounts apply to approved lots. Partial fills, fees and execution prices can change the outcome. Leverage is 1×–200× in futures paper simulation, subject to contract/account limits for real trading. Optional filters can be turned OFF; mandatory capital/margin checks stay ON.</span></div>
+    <div class="button-group builder-actions"><button type="button" class="btn primary" id="save-btn">Save strategy ↗</button><button type="button" class="btn subtle" id="reset-builder">Clear all inputs</button></div><div class="soft-caption" id="builder-status">Once saved, your strategy appears in Saved Strategies.</div>
+   </div></div>
+  </section>
+
+  <section class="page" id="page-saved"><div class="heading"><div class="kicker">STRATEGY LIBRARY</div><h1>Saved strategies<span class="heading-dot">.</span></h1><p>Only strategies you created are shown. Click a numbered strategy name to view its inputs, risk settings and trading options.</p></div>
+   <div class="panel"><div class="panel-top"><h3>My strategies</h3><button class="btn subtle small" data-go="builder">+ New strategy</button></div><div id="saved-list" class="strategy-list"><div class="empty">No strategies saved. Create your first strategy.</div></div></div><div id="strategy-detail" class="panel detail-card hidden"></div>
+  </section>
+
+  <section class="page" id="page-global"><div class="heading"><div class="kicker">ACCOUNT-WIDE GUARDRAILS</div><h1>Global risk limits<span class="heading-dot">.</span></h1><p>Account-wide dollar limits and leverage caps apply across strategies. These are <b>optional maximum caps</b>. Leave them empty for no extra global restriction. Each strategy still has its mandatory individual limits.</p></div>
+   <div class="panel"><div class="panel-top"><h3>Global safety caps</h3><span class="text-pill">OPTIONAL</span></div><div class="fields cols4">
+    <label class="field">Global maximum risk per trade (USD) <input id="g-max_risk_usd" type="number" min="0.01" max="1000000000" step="any" placeholder="Optional"></label>
+    <label class="field">Maximum leverage (×, up to 200) <input id="g-max_leverage" type="number" min="1" max="200" step="any" placeholder="Optional"></label>
+    <label class="field">Global daily loss cap (USD) <input id="g-max_daily_loss_usd" type="number" min="0.01" max="1000000000" step="any" placeholder="Optional"></label>
+    <label class="field">Maximum virtual margin use (%) <input id="g-max_margin_pct" type="number" min="0.1" max="100" step="any" placeholder="Optional"></label>
+   </div><div class="button-group"><button class="btn primary" id="save-global">Save global caps</button><button class="btn subtle" id="clear-global">Clear global caps</button></div><div class="notice slim">Applied to <b>future paper entry decisions</b> and pre-trade previews. They do not retroactively alter an open position or rewrite past backtests.</div></div>
+  </section>
+
+  <section class="page" id="page-backtest"><div class="heading"><div class="kicker">RESEARCH / HISTORICAL DATA</div><h1>Backtest your strategy<span class="heading-dot">.</span></h1><p>Live-fetched historical Delta candles. The output is calculated, never a fixed demonstration number.</p></div>
+   <div class="panel"><div class="fields cols4"><label class="field">Saved strategy <select id="b-strategy" required><option value="">Select saved strategy</option></select></label><label class="field">Virtual principal (USD) <input type="number" id="b-principal" placeholder="Enter amount" min="1" step="any"></label><label class="field">Requested lots (contracts) <input type="number" id="b-lots" placeholder="Enter lots" min="1" step="1"></label><label class="field">Completed candles <select id="b-candles"><option value="" selected disabled>Select candle count</option><option value="200">200</option><option value="450">450</option><option value="800">800</option><option value="1100">1100</option></select></label></div><div class="button-group"><button class="btn primary" id="run-backtest">Run backtest ↗</button><span class="soft-caption">Next-candle open fills; historical fees & slippage are estimates.</span></div></div>
+   <div id="bt-results" class="hidden"><div class="metric-row"><div class="metric"><span>RETURN</span><strong id="bt-return">—</strong></div><div class="metric"><span>TRADES</span><strong id="bt-trades">—</strong></div><div class="metric"><span>WIN RATE</span><strong id="bt-win">—</strong></div><div class="metric"><span>MAX DRAWDOWN</span><strong id="bt-draw">—</strong></div></div><div class="panel"><div class="panel-top"><h3>Backtest equity curve</h3><span class="text-pill">USD / VIRTUAL</span></div><canvas id="bt-chart" height="230"></canvas><p class="soft-caption" id="bt-notes"></p></div><div class="panel"><div class="panel-top"><h3>Recent closed trades</h3></div><div class="table-wrap"><table><thead><tr><th>Indian time (IST)</th><th>Direction</th><th>Lots</th><th>Entry</th><th>Exit</th><th>Net USD</th><th>Reason</th></tr></thead><tbody id="bt-rows"></tbody></table></div></div></div>
+  </section>
+
+  <section class="page" id="page-paper"><div class="heading"><div class="kicker">SIMULATED EXECUTION / REAL MARKET FEED</div><h1>Paper trading<span class="heading-dot">.</span></h1><p>Select a saved strategy, supply your own initial virtual capital and lots, and let the engine run on completed Delta candles.</p></div>
+   <div class="mode-grid"><div class="mode-choice selected"><span class="mode-logo">◎</span><div><b>Paper trade</b><p>Virtual orders using live Delta prices</p></div><span class="tag green">AVAILABLE</span></div><button class="mode-choice" data-go="demo"><span class="mode-logo">⌘</span><div><b>Exchange trade</b><p>Separate user-key authenticated order workflow</p></div><span class="tag amber">OPEN</span></button></div>
+   <div class="panel"><div class="panel-top"><h3>Start a new paper session</h3><span class="text-pill">ONE ACTIVE STRATEGY</span></div><div class="fields cols4">
+    <label class="field">Saved strategy <select id="p-strategy"><option value="">Select saved strategy</option></select></label>
+    <label class="field">Principal currency <select id="p-currency"><option value="" selected disabled>Select currency</option><option value="USD">USD (virtual)</option><option value="INR">INR (virtual; manual FX)</option></select></label>
+    <label class="field">Principal amount <input id="p-principal" type="number" min="1" step="any" placeholder="Enter virtual capital"></label>
+    <label class="field">Entry size (lots) <input id="p-lots" type="number" min="1" step="1" placeholder="Requested lots"></label>
+    <label class="field hidden" id="fx-field">USD/INR conversion (INR per USD) <input id="p-fx" type="number" min="1" step="any" placeholder="Enter current USD/INR"></label>
+   </div><div class="button-group"><button class="btn primary" id="start-paper">Start paper trading ↗</button><span class="soft-caption">Entry/exit conditions run on each completed strategy candle. Active stops and mark-price checks run about every 15 seconds while this server stays running (not exchange-native stops).</span></div></div>
+   <div class="panel"><div class="panel-top"><h3>Live paper sessions</h3><button class="btn subtle small" id="refresh-paper">Refresh</button></div><div id="paper-sessions"><div class="empty">No paper sessions yet.</div></div></div>
+   <div class="panel"><div class="panel-top"><h3>Pre-trade risk check</h3><span class="text-pill">LIVE QUOTE · NO ORDER</span></div><p class="soft-caption">Test APPROVE / RESIZE / BLOCK with your own inputs. This is only a calculation, not an order.</p><div class="fields cols4"><label class="field">Saved strategy <select id="v-strategy"><option value="">Select strategy</option></select></label><label class="field">Direction <select id="v-side"><option value="">Choose direction</option><option value="LONG">Long / Buy</option><option value="SHORT">Short / Sell</option></select></label><label class="field">Principal (USD) <input id="v-principal" type="number" placeholder="Virtual capital" min="1" step="any"></label><label class="field">Requested lots <input id="v-lots" type="number" placeholder="Contracts" min="1" step="1"></label></div><div class="button-group"><button class="btn subtle" id="preview-btn">Evaluate live risk</button></div><div id="preview-result" class="result-box">Set all four inputs above to calculate a live risk decision.</div><div class="notice slim"><span>ℹ</span><span>Paper brokerage estimate = (entry notional × taker rate) + (exit notional × taker rate). Taker rate comes from Delta contract details if available; otherwise an <b>illustrative 0.05% per side</b> fallback is disclosed. Slippage is separate. These are estimates and may omit taxes.</span></div></div>
+  </section>
+
+  <section class="page" id="page-journal"><div class="heading"><div class="kicker">AUDITABLE RESULTS</div><h1>Trade journal<span class="heading-dot">.</span></h1><p>See simulated fills, stops, manual exits, risk updates and every decision from your actual sessions.</p></div><div class="panel"><div class="fields"><label class="field">Paper session <select id="j-session"><option value="">Select a session</option></select></label></div><div class="button-group"><button class="btn subtle" id="j-refresh">Refresh journal</button><a class="btn subtle" id="j-csv" href="#">Export CSV ↗</a></div></div><div class="panel audit-panel"><div class="panel-top"><h3>Decision timeline</h3></div><div id="j-events" class="event-list"><div class="empty">Select a session.</div></div></div><div class="panel ledger-panel"><div class="panel-top"><h3>Completed virtual trades</h3></div><div class="table-wrap"><table><thead><tr><th>Closed IST</th><th>Side</th><th>Lots</th><th>Entry</th><th>Exit</th><th>Gross</th><th>Fees</th><th>Net</th><th>Exit reason</th></tr></thead><tbody id="j-trades"></tbody></table></div></div></section>
+
+  <section class="page" id="page-auto">
+    <div class="heading bot-heading">
+      <div><div class="kicker">DELTA INDIA / TESTNET ONLY</div>
+      <h1>Automated Delta Demo<span class="heading-dot">.</span></h1>
+      <p>Authorize one saved futures strategy to place and close orders in your Delta Demo account.</p></div>
+      <button class="btn subtle" id="bot-refresh">Refresh account</button>
+    </div>
+    <div id="bot-error" class="bot-warning hidden" role="alert"></div>
+    <div class="panel" id="bot-connect-panel">
+      <div class="panel-top"><h3>Demo account</h3><span class="tag amber" id="bot-connect-state">CHECKING</span></div>
+      <p id="bot-connect-hint">Checking this browser’s Delta Demo connection.</p>
+      <div class="button-group"><button class="btn primary" data-go="demo">Delta Exchange Connection ↗</button></div>
+    </div>
+    <div id="bot-workspace" class="hidden">
+      <div class="bot-inline"><span class="tag green">DEMO VERIFIED</span><span class="soft-caption" id="bot-asof"></span></div>
+      <div class="metric-row">
+        <div class="metric"><span>DEMO BALANCE · USD</span><strong id="bot-balance">—</strong></div>
+        <div class="metric"><span>AVAILABLE MARGIN · USD</span><strong id="bot-available">—</strong></div>
+        <div class="metric"><span>BLOCKED MARGIN · USD</span><strong id="bot-blocked">—</strong></div>
+        <div class="metric"><span>PLANNED RISK TODAY · USD</span><strong id="bot-reserved">—</strong></div>
+      </div>
+      <div id="bot-current" class="panel hidden">
+        <div class="panel-top"><h3 id="bot-run-title">Demo session</h3><span id="bot-state" class="tag amber"></span></div>
+        <p id="bot-message" role="status"></p>
+        <div class="bot-data" id="bot-run-data"></div>
+        <div class="button-group" id="bot-actions">
+          <button class="btn subtle" data-bot="pause">Pause entries</button>
+          <button class="btn subtle" data-bot="resume">Resume entries</button>
+          <button class="btn subtle" data-bot="reconcile">Reconcile order</button>
+          <button class="btn subtle" data-bot="close">Close position &amp; pause</button>
+          <button class="btn subtle" data-bot="stop">Stop &amp; close</button>
+          <button class="btn danger" data-bot="emergency">Emergency stop</button>
+        </div>
+        <p class="soft-caption" id="bot-stop-note">Pause keeps exits active. Stop blocks entries and attempts a reduce-only close of the verified bot position. Check Delta Demo for unfilled orders or unmatched positions.</p>
+      </div>
+      <div class="panel" id="bot-setup">
+        <div class="panel-top"><h3>Session setup</h3><span class="text-pill">25 MINUTES · ONE STRATEGY</span></div>
+        <div class="fields bot-fields">
+          <label class="field">Saved futures strategy<select id="bot-strategy"><option value="">Select a saved strategy</option></select></label>
+          <label class="field">Margin allocation (USD)<input type="number" id="bot-allocation" min="0.01" step="any" placeholder="Enter amount"></label>
+          <label class="field">Requested lots<input type="number" id="bot-lots" min="1" step="1" placeholder="Whole contracts"></label>
+        </div>
+        <p class="soft-caption">Allocation limits sizing against available Demo margin. Delta holds the balance. Your saved risk limits apply to each entry.</p>
+        <div class="button-group"><button id="bot-review" class="btn primary">Review automation</button><button class="btn subtle" data-go="saved">Saved Strategies</button><button class="btn subtle" data-go="builder">Create Strategy</button></div>
+      </div>
+      <div class="panel hidden" id="bot-review-area">
+        <div class="panel-top"><h3>Authorize Demo orders</h3><span class="tag amber">NO REAL FUNDS</span></div>
+        <div id="bot-plan" class="bot-data"></div>
+        <p class="bot-warning hidden" id="bot-window-warning">The next candle closes too late for a new entry in this session. Review a shorter interval or start closer to the next close.</p>
+        <details class="v5-details"><summary>Review all indicator rules, risk limits and global caps</summary><pre id="bot-rules"></pre></details>
+        <p class="notice">Starting now, GlassBox can trade for 25 minutes without per-order prompts. The first check uses the next completed candle. Keep the backend online and this contract dedicated to the bot. At timeout it attempts to close the bot position. Always verify exits on Delta Demo.</p>
+        <label class="field">Type START DELTA DEMO to authorize<input id="bot-phrase" autocomplete="off" spellcheck="false" placeholder="Enter confirmation phrase"></label>
+        <div class="button-group"><button id="bot-start" class="btn primary" disabled>Start automated trading</button><button id="bot-discard" class="btn subtle">Discard review</button></div>
+      </div>
+      <div class="panel hidden" id="bot-position">
+        <div class="panel-top"><h3 id="bot-contract-title">Delta position</h3><span class="tag muted-tag" id="bot-position-state"></span></div>
+        <div class="bot-data" id="bot-contract"></div>
+        <details class="v5-details"><summary>Open and pending Delta orders for this contract</summary><pre id="bot-book"></pre></details>
+      </div>
+      <div class="panel" id="bot-decisions">
+        <div class="panel-top"><h3>Demo decision timeline</h3><span class="text-pill">IST · THIS DEMO KEY</span></div>
+        <div class="event-list" id="bot-events"></div>
+        <div class="button-group hidden" id="bot-pages"><button id="bot-latest" class="btn subtle small">Latest</button><button id="bot-older" class="btn subtle small">Older events</button></div>
+      </div>
+      <div class="panel hidden" id="bot-fills">
+        <div class="panel-top"><h3>Delta Demo fills</h3><button class="btn subtle small" id="bot-check-fills">Refresh fills</button></div>
+        <p id="bot-fills-scope" class="soft-caption"></p>
+        <div class="table-wrap">
+          <table><thead><tr><th>Filled IST</th><th>Order ID</th><th>Side</th><th>Lots</th><th>Price</th><th>Commission</th><th>Asset</th></tr></thead><tbody id="bot-fill-rows"></tbody></table>
+        </div>
+      </div>
+      <p class="soft-caption">Planned risk is reserved for this key across acknowledged or pending entries on the Indian calendar day. Actual losses, fees and fills can differ. Brackets are requested with entries. Verify their status in Delta Demo.</p>
+    </div>
+  </section>
+  <section class="page" id="page-demo">
+   <div class="heading"><div class="kicker">AUTHENTICATED EXCHANGE WORKSPACE</div><h1>Connect & trade<span class="heading-dot">.</span></h1><p>Connect your own Delta Demo account. Manual orders here require individual confirmation. Use Automated Delta Demo to authorize one timed session. Paper Trading stays separate.</p></div>
+   <div class="notice"><span>🔐</span><span><b>Judge deployment: use Demo/testnet only.</b> Never enter real-funds credentials on a shared instance. The server keeps credentials in memory for this browser. Session access expires after 30 minutes and renews when automation starts. Credentials stay out of the journal, .env and AI requests.</span></div>
+   <div class="two-cols demo-cols"><div class="panel"><div class="panel-top"><h3>Account connection</h3><span id="d-status-pill" class="tag amber">NOT CONNECTED</span></div><form id="demo-form" autocomplete="off"><div class="fields onecol">
+     <label class="field">Environment <select id="d-env"><option value="demo">Delta Demo (testnet, no real funds)</option><option id="d-live-option" value="live" disabled>Delta India live — locked</option></select></label>
+     <label class="field">API key <input type="password" id="d-key" placeholder="Enter your Delta API key" autocomplete="new-password" spellcheck="false"></label>
+     <label class="field">API secret <input type="password" id="d-secret" placeholder="Enter your Delta API secret" autocomplete="new-password" spellcheck="false"></label>
+     </div><label class="check-line"><input id="d-show" type="checkbox"> Show while typing</label><div class="button-group"><button class="btn primary" type="submit" id="d-connect">Connect & verify account</button><button class="btn subtle" type="button" id="d-clear">Disconnect</button></div></form>
+     <p class="soft-caption" id="d-state">Not connected. Select the matching environment.</p><p class="soft-caption">If Delta rejects the IP, whitelist the <b>running server’s actual outbound IP</b> on your matching key. Production IP eligibility is restricted by Delta; use an authorized Indian server/network.</p></div>
+     <div class="panel"><div class="panel-top"><h3>Account data</h3></div><div class="button-group"><button class="btn subtle" id="d-balances">Wallet balances</button><button class="btn subtle" id="d-positions">Positions</button><button class="btn subtle" id="d-orders">Open orders</button></div><div id="d-result" class="result-box scroll-box">Connect first to read private account data.</div></div></div>
+   <div class="panel"><div class="panel-top"><h3>Demo automation</h3><button class="btn primary" data-go="auto">Automated Delta Demo ↗</button></div><p class="soft-caption">After connecting a Demo key, authorize a saved strategy here. The manual workflow below still requires confirmation for each order.</p></div>
+   <div class="panel"><div class="panel-top"><h3>Guarded exchange order</h3><span class="tag amber" id="x-env">CONNECT FIRST</span></div>
+     <p class="soft-caption">Supports saved USD-risk linear futures strategies on the connected environment. Options remain local paper only. Uses actual available USD wallet margin, current exchange leverage, exchange quote, lot/tick size, risk caps and optional anomaly checks. It reserves planned risk per API key on the IST day; it does not reconcile all account-wide realized losses. IOC limit orders may be partially filled or unfilled; bracket exits are requested for new entries, not guaranteed loss caps.</p>
+     <div class="fields cols4"><label class="field">Saved strategy<select id="x-strategy"><option value="">Select strategy</option></select></label>
+       <label class="field">Order action<select id="x-side"><option value="">Select action</option><option value="LONG">Long / Buy</option><option value="SHORT">Short / Sell</option><option value="CLOSE">Reduce-only close</option></select></label>
+       <label class="field">Requested lots <input type="number" id="x-lots" min="1" step="1" placeholder="Enter quantity"></label>
+     </div><div class="button-group"><button class="btn primary" id="x-preview">Evaluate and prepare order</button></div>
+     <details class="payload-details" open><summary data-ui-only>Order decision and exact payload</summary><div class="result-box" id="x-result">No exchange order prepared.</div></details>
+     <div id="x-confirm-area" class="hidden">
+       <div class="notice slim"><span>⚠</span><span id="x-warning">Review exact quantity, price, environment and bracket terms before submitting.</span></div>
+       <label class="field">Type <b id="x-phrase"></b> to confirm<input id="x-confirm-text" autocomplete="off" placeholder="Enter confirmation phrase"></label>
+       <div class="button-group"><button class="btn danger" id="x-submit" disabled>Submit confirmed exchange order</button><button class="btn subtle" id="x-cancel">Discard preview</button></div>
+     </div>
+   </div>
+   <div class="panel"><div class="panel-top"><h3>Exchange order audit</h3><button class="btn subtle" id="x-refresh">Refresh journal</button></div>
+     <p class="soft-caption">Acknowledged means Delta returned an order ID, not necessarily a fill. Verify actual order/position state and bracket exits directly on Delta. Never retry an unknown submission blindly.</p>
+     <div class="table-wrap"><table><thead><tr><th>Time IST</th><th>Environment</th><th>Client ID</th><th>State</th><th>Planned risk USD</th><th>Action</th></tr></thead><tbody id="x-journal"></tbody></table></div><div id="x-reconcile-result" class="result-box">Order status will appear here.</div>
+   </div>
+  </section>
+ <section class="page" id="page-ai">
+ <div class="heading"><div class="kicker">MODEL VALIDATION</div><h1>AI & Model Lab<span class="heading-dot">.</span></h1><p>Measured market-risk inference, transparent validation and optional decision explanations.</p></div>
+ <div class="two-cols">
+  <article class="panel"><div class="panel-top"><h3>Decision architecture</h3></div>
+   <div class="timeline"><div><b>1</b><section><strong>Structured strategy & deterministic risk gate</strong><p>Indicator conditions, margin, lots, fees, stops and daily loss limits decide orders.</p></section></div>
+   <div><b>2</b><section><strong>Local Isolation Forest</strong><p>Detects unusual markets using completed candles. Can block entries or close paper positions when enabled.</p></section></div>
+   <div><b>3</b><section><strong>Supervised risk estimate</strong><p>Predicts maximum absolute price excursion over the next three candles. Advisory only, not a trade signal.</p></section></div>
+   <div><b>4</b><section><strong>Nemotron Ultra</strong><p>Explains recorded decisions on demand; has no trading authority.</p></section></div></div>
+  </article>
+  <article class="panel"><div class="panel-top"><h3>NVIDIA Nemotron</h3><span class="tag amber" id="llm-state">CHECKING</span></div>
+   <p class="soft-caption" id="llm-model">Checking configuration…</p>
+   <p>Copy .env.example to .env (or edit your existing .env), set <code>NVIDIA_API_KEY</code> locally, then restart. Get your key from <a href="https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b" target="_blank" rel="noopener noreferrer">NVIDIA Build</a>. Never paste it in chat or commit it.</p>
+   <p class="soft-caption">Click Test connection to verify the API. In Trade Journal, select “Explain with Nemotron” on a decision. Only computed event evidence is sent to NVIDIA; no API keys or account data. If unavailable, the original local explanation stays visible.</p>
+   <button class="btn primary" id="llm-test">Test NVIDIA connection</button><div class="result-box" id="llm-result">Not tested.</div>
+  </article>
+ </div>
+ <article class="panel" style="margin-top:18px"><div class="panel-top"><h3>Supervised model benchmark</h3><span class="tag amber" id="ml-state">CHECKING</span></div>
+  <div class="fields"><label class="field">Exact Delta symbol<input id="ml-symbol" value="BTCUSD"></label><label class="field">Candle interval<select id="ml-timeframe"><option>1m</option><option>3m</option><option selected>5m</option><option>15m</option><option>30m</option><option>1h</option><option>2h</option><option>4h</option><option>1d</option></select></label></div>
+  <div class="button-group"><button class="btn subtle" id="ml-refresh">Load benchmark</button></div>
+  <div id="ml-summary" class="result-box">Loading model report…</div>
+  <div class="table-wrap"><table><thead><tr><th>Model</th><th>Validation R²</th><th>Test R²</th><th>Test MAE (pp)</th><th>Test RMSE (pp)</th></tr></thead><tbody id="ml-bench"></tbody></table></div>
+  <p class="soft-caption">Higher R² is better; lower MAE/RMSE is better. Validation selects the model; test data is never used to select or fit. R² can be negative. A risk estimate is not guaranteed P&L.</p>
+  <div class="button-group" id="ml-downloads"></div>
+ </article>
+ </section>
+ <footer>GLASSBOX V7 / TECHFEST PROTOTYPE <span>INDIA TIME (IST) · DELTA MARKET DATA · PAPER + DELTA DEMO + GUARDED EXCHANGE</span></footer>
+ </div>
+</main>
+</div>
+<script src="/static/sidebar.js?v=7.0" defer></script>
+<script src="/static/app.js?v=6.1.0&amp;ui=7.1" defer></script>
+<script src="/static/terminal-ui.js?v=7.0" defer></script>
+<script src="/static/demo-bot.js?v=7.1" defer></script>
+</body></html>
